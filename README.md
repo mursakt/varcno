@@ -8,6 +8,9 @@ Orodje za manjšo porabo tokenov pri delu s Claudom (Claude Code in claude.ai).
 - `dist/` – ustvarjeni izdelki (odsek za CLAUDE.md, kasneje skill za claude.ai).
 - `tests/` – testi (`python -m pytest`).
 
+## Namestitev v projekt
+`python install.py namesti <pot>` (in `posodobi`, `odstrani`, `--uporabnik`). Navodila korak za korakom, tudi za brskalnik: [NAMESTITEV.md](NAMESTITEV.md).
+
 ## Preverjanje, da iskalec teče na Haiku
 Agent `iskalec` (`.claude/agents/iskalec.md`) ima `model: haiku`. Claude Code tega včasih ne upošteva, zato preveri:
 1. Začni **novo** sejo (agenti se naložijo ob začetku seje).

@@ -3,6 +3,8 @@
 Usage:
     python .claude/varcno/karta.py                 # rebuild and print size estimate
     python .claude/varcno/karta.py --ce-zastarela  # SessionStart hook: rebuild only if code changed, silent otherwise
+    --uporabnik                                    # from ~/.claude: only refresh an existing KARTA.md,
+                                                   # and leave projects with their own varcno alone
     --koren PATH                                   # project root (default: $CLAUDE_PROJECT_DIR or cwd)
 """
 import ast
@@ -161,6 +163,9 @@ def _out(text):
 def main(argv):
     root = Path(argv[argv.index("--koren") + 1]) if "--koren" in argv else \
         Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
+    if "--uporabnik" in argv and ((root / ".claude" / "varcno" / "karta.py").exists()
+                                  or not (root / KARTA).exists()):
+        return 0
     if "--ce-zastarela" in argv:
         try:
             message = refresh_if_stale(root)
