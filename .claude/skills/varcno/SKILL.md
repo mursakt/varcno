@@ -17,6 +17,10 @@ description: Pravila za varčno rabo tokenov pri delu s kodo – najmanj kode, c
 - Ne beri iste datoteke dvakrat, če se ni spremenila.
 - Za iskanje uporabi Grep/Glob z ozkim vzorcem, nato beri samo okolico zadetkov.
 
+## Raziskovanje
+- Raziskovanje ("kje je X", "kako deluje Y") predaj agentu iskalec (Haiku); sam nato beri le vrstice, ki jih navede.
+- Iskalcu daj natančno vprašanje; ne prosi ga za celotne datoteke.
+
 ## Odgovori
 - Brez povzetkov narejenega in brez ponavljanja kode, ki je že v datotekah.
 - Ne naštevaj možnosti, če nisi vprašan: izberi eno in jo omeni v enem stavku.

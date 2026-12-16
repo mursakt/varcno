@@ -8,6 +8,16 @@ Orodje za manjšo porabo tokenov pri delu s Claudom (Claude Code in claude.ai).
 - `dist/` – ustvarjeni izdelki (odsek za CLAUDE.md, kasneje skill za claude.ai).
 - `tests/` – testi (`python -m pytest`).
 
+## Preverjanje, da iskalec teče na Haiku
+Agent `iskalec` (`.claude/agents/iskalec.md`) ima `model: haiku`. Claude Code tega včasih ne upošteva, zato preveri:
+1. Začni **novo** sejo (agenti se naložijo ob začetku seje).
+2. Napiši: `Uporabi agenta iskalec: kje je definirana funkcija main?`
+3. Nato napiši: `Zaženi python .claude/varcno/preveri_iskalca.py in mi pokaži izpis.`
+4. Pričakovano: `V REDU: iskalec (...) je tekel na claude-haiku-...`.
+   Če piše `POZOR: ... ne na Haiku!`, model subagenta ni bil upoštevan in iskalec ne varčuje.
+
+Skripta bere lokalne zapise seje (`~/.claude/projects/...`), deluje v terminalu, desktop aplikaciji in spletni seji (med sejo). `--vse` pregleda vse seje projekta.
+
 ## Pravila v `src/pravila.md`
 - Naslov odseka: `## Naslov {koda, klepet}` – cilji povedo, kam gre odsek.
 - Vrstica `- ! ...` je jedrno pravilo in gre tudi v kratek odsek za CLAUDE.md (največ 15 vrstic).

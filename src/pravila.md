@@ -21,6 +21,10 @@ Bullets starting with "- ! " are core rules; they also go into the short CLAUDE.
 - Ne beri iste datoteke dvakrat, če se ni spremenila.
 - Za iskanje uporabi Grep/Glob z ozkim vzorcem, nato beri samo okolico zadetkov.
 
+## Raziskovanje {koda}
+- ! Raziskovanje ("kje je X", "kako deluje Y") predaj agentu iskalec (Haiku); sam nato beri le vrstice, ki jih navede.
+- Iskalcu daj natančno vprašanje; ne prosi ga za celotne datoteke.
+
 ## Odgovori {koda, klepet}
 - ! Brez povzetkov narejenega in brez ponavljanja kode, ki je že v datotekah.
 - ! Ne naštevaj možnosti, če nisi vprašan: izberi eno in jo omeni v enem stavku.
