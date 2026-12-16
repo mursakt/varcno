@@ -1,0 +1,26 @@
+---
+name: varcno
+description: Pravila za varčno rabo tokenov pri delu s kodo – najmanj kode, ciljno branje, kratki odgovori. Upoštevaj jih pri vsaki nalogi v tem repozitoriju.
+---
+<!-- Ustvarjeno iz src/pravila.md (python gen.py). Ne urejaj ročno. -->
+
+# Varčno delo
+
+## Pred pisanjem kode
+- Pred pisanjem kode po vrsti: (1) ali je sploh potrebna, (2) ali lahko ponovno uporabiš obstoječo kodo, (3) ali zadošča standardna knjižnica. Šele nato napiši najmanjšo kodo, ki deluje.
+- Ne dodajaj abstrakcij, nastavitev ali kode "za vsak primer", ki je naloga ne zahteva.
+- Pred novo pomožno funkcijo preveri, ali podobna že obstaja.
+
+## Branje in urejanje
+- Obstoječe datoteke urejaj z Edit; ne prepisuj jih v celoti.
+- Beri samo potrebne vrstice (Read z offset in limit), ne celih velikih datotek.
+- Ne beri iste datoteke dvakrat, če se ni spremenila.
+- Za iskanje uporabi Grep/Glob z ozkim vzorcem, nato beri samo okolico zadetkov.
+
+## Odgovori
+- Brez povzetkov narejenega in brez ponavljanja kode, ki je že v datotekah.
+- Ne naštevaj možnosti, če nisi vprašan: izberi eno in jo omeni v enem stavku.
+- Odgovarjaj jedrnato; podrobnosti samo, če so zahtevane.
+
+## Česa nikoli ne krajšaš
+- Nikoli ne krajšaj validacije, varnosti, obravnave izgube podatkov in testov. Varčuj pri besedah, ne pri pravilnosti.
