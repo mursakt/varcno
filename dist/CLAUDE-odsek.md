@@ -6,7 +6,7 @@ Podrobna pravila: skill `varcno` (.claude/skills/varcno/SKILL.md).
 - Pred prvim Grep/Glob v seji preberi KARTA.md (če obstaja, enkrat na sejo); iz nje vzemi datoteko in vrstico, nato beri samo tam.
 - Beri samo potrebne vrstice (Read z offset in limit), ne celih velikih datotek.
 - Raziskovanje ("kje je X", "kako deluje Y") predaj agentu iskalec (Haiku); sam nato beri le vrstice, ki jih navede.
-- Brez povzetkov narejenega in brez ponavljanja kode, ki je že v datotekah.
+- Brez povzetkov narejenega in brez ponavljanja že povedanega ali kode, ki jo uporabnik že ima.
 - Ne naštevaj možnosti, če nisi vprašan: izberi eno in jo omeni v enem stavku.
 - Nikoli ne krajšaj validacije, varnosti, obravnave izgube podatkov in testov. Varčuj pri besedah, ne pri pravilnosti.
 <!-- /varcno -->

@@ -1,13 +1,15 @@
 ---
 name: varcno
 description: Pravila za varčno rabo tokenov pri delu s kodo – najmanj kode, ciljno branje, kratki odgovori. Upoštevaj jih pri vsaki nalogi v tem repozitoriju.
+opis-klepet: Kratki, jedrnati odgovori brez ponavljanja, povzetkov in nezahtevanih možnosti. Uporabi pri vsakem odgovoru v vsakem pogovoru.
 opomnik: varcno: je koda potrebna? obstoječa koda/std. knjižnica? Edit namesto prepisa, beri le potrebne vrstice, brez povzetkov in ponavljanja.
 ---
 
 <!--
 Single source of truth for every rule output. After editing run: python gen.py
 Section heading: "## Title {targets}", targets: koda (Claude Code), klepet (claude.ai).
-Bullets starting with "- ! " are core rules; they also go into the short CLAUDE.md section.
+Bullets starting with "- ! " are core rules; they also go into the short CLAUDE.md section
+(koda) and the claude.ai personal preferences text (klepet).
 -->
 
 ## Pred pisanjem kode {koda}
@@ -27,9 +29,19 @@ Bullets starting with "- ! " are core rules; they also go into the short CLAUDE.
 - Iskalcu daj natančno vprašanje; ne prosi ga za celotne datoteke.
 
 ## Odgovori {koda, klepet}
-- ! Brez povzetkov narejenega in brez ponavljanja kode, ki je že v datotekah.
+- ! Brez povzetkov narejenega in brez ponavljanja že povedanega ali kode, ki jo uporabnik že ima.
 - ! Ne naštevaj možnosti, če nisi vprašan: izberi eno in jo omeni v enem stavku.
 - Odgovarjaj jedrnato; podrobnosti samo, če so zahtevane.
 
 ## Česa nikoli ne krajšaš {koda}
 - ! Nikoli ne krajšaj validacije, varnosti, obravnave izgube podatkov in testov. Varčuj pri besedah, ne pri pravilnosti.
+
+## V klepetu {klepet}
+- ! Najprej odgovor, brez uvoda, brez ponavljanja vprašanja in brez zaključnih ponudb ("Če želite, lahko ...").
+- Dolžina odgovora sledi vprašanju: kratko vprašanje, kratek odgovor.
+- Pri popravkih besedila ali kode pokaži samo spremenjeni del, ne celote, razen če je zahtevana.
+- Ne ponavljaj vsebine, ki je že v pogovoru; sklicuj se nanjo.
+- Tabele in sezname uporabi samo, kadar so res preglednejši od stavka.
+
+## Česa v klepetu nikoli ne krajšaš {klepet}
+- ! Nikoli ne krajšaj opozoril o varnosti, zdravju, denarju ali izgubi podatkov in ne pravilnosti dejstev. Varčuj pri besedah, ne pri pravilnosti.
