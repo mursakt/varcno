@@ -5,11 +5,14 @@ Orodje za manjšo porabo tokenov pri delu s Claudom (Claude Code in claude.ai).
 ## Struktura
 - `src/pravila.md` – edini vir pravil. Po spremembi zaženi `python gen.py`.
 - `.claude/` – vse, kar se namesti v ciljni repozitorij (skill, hooki, skripte).
-- `dist/` – ustvarjeni izdelki (odsek za CLAUDE.md, kasneje skill za claude.ai).
+- `dist/` – ustvarjeni izdelki (odsek za CLAUDE.md, skill in nastavitve za claude.ai).
 - `tests/` – testi (`python -m pytest`).
 
 ## Namestitev v projekt
 `python install.py namesti <pot>` (in `posodobi`, `odstrani`, `--uporabnik`). Navodila korak za korakom, tudi za brskalnik: [NAMESTITEV.md](NAMESTITEV.md).
+
+## Navaden klepet (claude.ai)
+`dist/claude-ai/varcno.zip` (skill) in `dist/claude-ai/nastavitve.txt` (osebne nastavitve) nastaneta iz istih pravil. Navodila: [dist/claude-ai/NAVODILA.md](dist/claude-ai/NAVODILA.md).
 
 ## Preverjanje, da iskalec teče na Haiku
 Agent `iskalec` (`.claude/agents/iskalec.md`) ima `model: haiku`. Claude Code tega včasih ne upošteva, zato preveri:

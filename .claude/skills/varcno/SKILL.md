@@ -23,7 +23,7 @@ description: Pravila za varčno rabo tokenov pri delu s kodo – najmanj kode, c
 - Iskalcu daj natančno vprašanje; ne prosi ga za celotne datoteke.
 
 ## Odgovori
-- Brez povzetkov narejenega in brez ponavljanja kode, ki je že v datotekah.
+- Brez povzetkov narejenega in brez ponavljanja že povedanega ali kode, ki jo uporabnik že ima.
 - Ne naštevaj možnosti, če nisi vprašan: izberi eno in jo omeni v enem stavku.
 - Odgovarjaj jedrnato; podrobnosti samo, če so zahtevane.
 
