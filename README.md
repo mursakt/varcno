@@ -14,6 +14,9 @@ Orodje za manjšo porabo tokenov pri delu s Claudom (Claude Code in claude.ai).
 ## Navaden klepet (claude.ai)
 `dist/claude-ai/varcno.zip` (skill) in `dist/claude-ai/nastavitve.txt` (osebne nastavitve) nastaneta iz istih pravil. Navodila: [dist/claude-ai/NAVODILA.md](dist/claude-ai/NAVODILA.md).
 
+## Merjenje porabe
+`python .claude/varcno/porocilo.py [--pred DATUM]` – tokeni in strošek po sejah iz lokalnih zapisov. Omejitve, GitHub Actions in načrt testa na Iveku: [MERJENJE.md](MERJENJE.md).
+
 ## Preverjanje, da iskalec teče na Haiku
 Agent `iskalec` (`.claude/agents/iskalec.md`) ima `model: haiku`. Claude Code tega včasih ne upošteva, zato preveri:
 1. Začni **novo** sejo (agenti se naložijo ob začetku seje).
