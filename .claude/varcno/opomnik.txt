@@ -1,0 +1,1 @@
+varcno: je koda potrebna? obstoječa koda/std. knjižnica? Edit namesto prepisa, beri le potrebne vrstice, brez povzetkov in ponavljanja.

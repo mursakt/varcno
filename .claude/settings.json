@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/varcno/opomnik.py\" 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.claude/varcno/opomnik.py\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/varcno/karta.py\" --ce-zastarela 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.claude/varcno/karta.py\" --ce-zastarela"
+          }
+        ]
+      }
+    ]
+  }
+}

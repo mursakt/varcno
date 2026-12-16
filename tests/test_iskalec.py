@@ -1,0 +1,87 @@
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+_spec = importlib.util.spec_from_file_location(
+    "preveri_iskalca", ROOT / ".claude" / "varcno" / "preveri_iskalca.py")
+pi = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(pi)
+
+
+def test_agent_definition_is_haiku_and_read_only():
+    text = (ROOT / ".claude" / "agents" / "iskalec.md").read_text(encoding="utf-8")
+    head = dict(l.split(":", 1) for l in text.split("---")[1].strip().splitlines())
+    assert head["name"].strip() == "iskalec"
+    assert head["model"].strip() == "haiku"
+    assert {t.strip() for t in head["tools"].split(",")} == {"Read", "Grep", "Glob"}
+
+
+def _result(agent_type, agent_id, model=None):
+    res = {"agentType": agent_type, "agentId": agent_id}
+    if model:
+        res["resolvedModel"] = model
+    return {"type": "user", "toolUseResult": res}
+
+
+@pytest.fixture
+def project(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "cfg"))
+    root = tmp_path / "my proj"
+    root.mkdir()
+    folder = pi.project_dir(root)
+    folder.mkdir(parents=True)
+    return root, folder
+
+
+def _write(path, entries, extra=""):
+    path.write_text("\n".join(json.dumps(e) for e in entries) + "\n" + extra, encoding="utf-8")
+
+
+def test_project_dir_encodes_path(project):
+    root, folder = project
+    assert folder.name.endswith("-my-proj")
+
+
+def test_report_ok_on_haiku(project):
+    root, folder = project
+    _write(folder / "s.jsonl", [_result("iskalec", "a1", "claude-haiku-5-5"), _result("Explore", "x", "opus")],
+           extra="{half-written line")
+    code, lines = pi.report(root)
+    assert code == 0 and lines == ["V REDU: iskalec (a1) je tekel na claude-haiku-5-5."]
+
+
+def test_report_warns_when_not_haiku(project):
+    root, folder = project
+    _write(folder / "s.jsonl", [_result("iskalec", "a1", "claude-opus-5-5")])
+    code, lines = pi.report(root)
+    assert code == 1 and lines[0].startswith("POZOR") and "ni upošteval" in lines[1]
+
+
+def test_fallback_reads_subagent_transcript(project):
+    root, folder = project
+    _write(folder / "s.jsonl", [_result("iskalec", "a2")])
+    sub = folder / "s" / "subagents"
+    sub.mkdir(parents=True)
+    _write(sub / "agent-a2.jsonl", [{"type": "assistant", "message": {"model": "claude-haiku-5-5"}}])
+    assert pi.report(root)[0] == 0
+
+
+def test_no_runs_and_no_sessions(project, tmp_path):
+    root, folder = project
+    assert pi.report(root)[0] == 2
+    _write(folder / "s.jsonl", [{"type": "user"}])
+    code, lines = pi.report(root)
+    assert code == 2 and "še ni tekel" in lines[0]
+
+
+def test_default_uses_newest_session_only(project):
+    import os
+    root, folder = project
+    _write(folder / "old.jsonl", [_result("iskalec", "a1", "claude-opus-5-5")])
+    _write(folder / "new.jsonl", [_result("iskalec", "a2", "claude-haiku-5-5")])
+    os.utime(folder / "old.jsonl", (1, 1))
+    assert pi.report(root)[0] == 0
+    assert pi.report(root, all_sessions=True)[0] == 1
