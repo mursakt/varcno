@@ -3,6 +3,7 @@
 Podrobna pravila: skill `varcno` (.claude/skills/varcno/SKILL.md).
 - Pred pisanjem kode po vrsti: (1) ali je sploh potrebna, (2) ali lahko ponovno uporabiš obstoječo kodo, (3) ali zadošča standardna knjižnica. Šele nato napiši najmanjšo kodo, ki deluje.
 - Obstoječe datoteke urejaj z Edit; ne prepisuj jih v celoti.
+- Pred prvim Grep/Glob v seji preberi KARTA.md (če obstaja, enkrat na sejo); iz nje vzemi datoteko in vrstico, nato beri samo tam.
 - Beri samo potrebne vrstice (Read z offset in limit), ne celih velikih datotek.
 - Raziskovanje ("kje je X", "kako deluje Y") predaj agentu iskalec (Haiku); sam nato beri le vrstice, ki jih navede.
 - Brez povzetkov narejenega in brez ponavljanja kode, ki je že v datotekah.

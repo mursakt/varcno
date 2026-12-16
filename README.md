@@ -18,6 +18,10 @@ Agent `iskalec` (`.claude/agents/iskalec.md`) ima `model: haiku`. Claude Code te
 
 Skripta bere lokalne zapise seje (`~/.claude/projects/...`), deluje v terminalu, desktop aplikaciji in spletni seji (med sejo). `--vse` pregleda vse seje projekta.
 
+## Zemljevid kode (KARTA.md)
+`python .claude/varcno/karta.py` ustvari `KARTA.md` (datoteke, docstring, razredi, funkcije z vrsticami, interni uvozi; testne datoteke samo s številom testov) in izpiše velikost v tokenih.
+Hook `SessionStart` ob začetku vsake seje (tudi spletne) karto posodobi, če se je koda spremenila; sicer je tiho.
+
 ## Pravila v `src/pravila.md`
 - Naslov odseka: `## Naslov {koda, klepet}` – cilji povedo, kam gre odsek.
 - Vrstica `- ! ...` je jedrno pravilo in gre tudi v kratek odsek za CLAUDE.md (največ 15 vrstic).

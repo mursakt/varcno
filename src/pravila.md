@@ -17,6 +17,7 @@ Bullets starting with "- ! " are core rules; they also go into the short CLAUDE.
 
 ## Branje in urejanje {koda}
 - ! Obstoječe datoteke urejaj z Edit; ne prepisuj jih v celoti.
+- ! Pred prvim Grep/Glob v seji preberi KARTA.md (če obstaja, enkrat na sejo); iz nje vzemi datoteko in vrstico, nato beri samo tam.
 - ! Beri samo potrebne vrstice (Read z offset in limit), ne celih velikih datotek.
 - Ne beri iste datoteke dvakrat, če se ni spremenila.
 - Za iskanje uporabi Grep/Glob z ozkim vzorcem, nato beri samo okolico zadetkov.
