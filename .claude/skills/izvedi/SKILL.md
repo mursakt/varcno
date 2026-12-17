@@ -4,7 +4,7 @@ description: Izvedi opravila iz NACRT.md po težavnosti (lahka na Haiku, srednja
 ---
 # Izvajanje načrta
 
-Vodilna seja naj teče na cenejšem modelu: začni jo z `claude --model sonnet`. Preklop z `/model` sredi seje ni zanesljiv, saj dolg kontekst še naprej plačuješ po ceni modela, ki ga je seja imela. Če iz podatkov o sebi veš, da teče na Opusu, to v eni vrstici povej in nadaljuj. Težka opravila prevzame agent `izvajalec-opus`.
+Vodilna seja naj teče na cenejšem modelu: začni novo sejo in v izbirniku modela izberi Sonnet (v terminalu: `claude --model sonnet`). Preklop z `/model` sredi seje ni zanesljiv, saj dolg kontekst še naprej plačuješ po ceni modela, ki ga je seja imela. Če iz podatkov o sebi veš, da teče na Opusu, to v eni vrstici povej in nadaljuj. Težka opravila prevzame agent `izvajalec-opus`.
 
 Ponavljaj:
 1. Zaženi `python .claude/varcno/nacrt.py naslednje`.

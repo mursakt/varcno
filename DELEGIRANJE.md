@@ -26,6 +26,7 @@ Ideja: **Opus samo načrtuje** (faze in opravila), **cenejši model vodi izvajan
    /izvedi
    ```
    Po vsaki fazi se ustavi in počaka. Za vse naenkrat napiši `/izvedi vse`.
+   V aplikaciji Claude Code (namizje, brskalnik) terminala ne potrebuješ: novo sejo začni v istem repozitoriju, na veji, kamor je `/nacrt` pushal `NACRT.md` (ali pa najprej združi PR), in v izbirniku modela izberi Sonnet.
    Zakaj nova seja in ne `/model` sredi seje: pri preizkusu je vodilna seja po `/model sonnet` še vedno vsa tekla na Opusu in plačala dolg kontekst po njegovi ceni. Nova seja je zanesljiva in začne brez zgodovine načrtovanja.
 5. Kadar koli vidiš stanje z ukazom v terminalu:
    ```bash
