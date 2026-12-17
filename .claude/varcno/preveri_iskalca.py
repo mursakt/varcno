@@ -45,16 +45,39 @@ def _entries(path):
                 yield entry
 
 
+def _tool_blocks(entry, kind):
+    content = (entry.get("message") or {}).get("content")
+    return [b for b in content if isinstance(b, dict) and b.get("type") == kind] if isinstance(content, list) else []
+
+
 def find_runs(session_file, agent="iskalec"):
-    """Return [(agent_id, model or None)] for every finished run of the given subagent type."""
-    runs = []
+    """Return [(agent_id, model or None)] for every run of the given subagent type, foreground or background.
+
+    Sources, merged by agent id: results in the main transcript (a background launch has no agentType,
+    so the type comes from the Agent tool call), and the subagents/agent-<id>.meta.json files.
+    """
+    runs, requested = {}, {}
     for entry in _entries(session_file):
+        for block in _tool_blocks(entry, "tool_use"):
+            if block.get("name") in ("Agent", "Task"):
+                requested[block.get("id")] = (block.get("input") or {}).get("subagent_type")
         result = entry.get("toolUseResult")
-        if isinstance(result, dict) and result.get("agentType") == agent:
-            agent_id = result.get("agentId", "?")
-            model = result.get("resolvedModel") or _subagent_model(session_file, agent_id)
-            runs.append((agent_id, model))
-    return runs
+        if isinstance(result, dict) and result.get("agentId"):
+            kind = result.get("agentType") or next(
+                (requested.get(b.get("tool_use_id")) for b in _tool_blocks(entry, "tool_result")), None)
+            if kind == agent:
+                runs[result["agentId"]] = result.get("resolvedModel") or runs.get(result["agentId"])
+    meta_models = {}
+    for meta_path in sorted((session_file.with_suffix("") / "subagents").glob("agent-*.meta.json")):
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(meta, dict) and meta.get("agentType") == agent:
+            agent_id = meta_path.name[len("agent-"):-len(".meta.json")]
+            runs.setdefault(agent_id, None)
+            meta_models[agent_id] = meta.get("model")
+    return [(i, m or _subagent_model(session_file, i) or meta_models.get(i)) for i, m in runs.items()]
 
 
 def expected_model(project_root, agent):
