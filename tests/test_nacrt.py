@@ -245,3 +245,9 @@ def test_execution_starts_in_a_new_sonnet_session_not_a_mid_session_switch():
     assert "claude --model sonnet" in nacrt_text and "claude --model sonnet" in izvedi_text
     assert "/model sonnet" not in nacrt_text + izvedi_text
     assert "claude --model sonnet" in (ROOT / "DELEGIRANJE.md").read_text(encoding="utf-8")
+
+
+def test_izvedi_runs_full_tests_at_phase_end_and_allows_push():
+    text = (ROOT / ".claude" / "skills" / "izvedi" / "SKILL.md").read_text(encoding="utf-8")
+    assert "celoten test projekta" in text
+    assert "ne pushaj" not in text.lower()

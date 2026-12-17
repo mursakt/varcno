@@ -13,7 +13,7 @@ Ponavljaj:
    - `sam`: opravilo opravi sam po izpisanem besedilu.
    - Sicer zaženi `nacrt.py zacni ID` in pokliči orodje Agent: `subagent_type` je izvajalec, `prompt` je blok med črtama dobesedno. Pri poskusu 2 ali več dodaj eno vrstico z napako prejšnjega poskusa. Ne dodajaj vsebine datotek.
 3. Preveri sam: če je `Preveritev` ukaz, ga zaženi in preberi samo zadnjih ~15 vrstic izpisa; sicer preberi ciljne vrstice (Read z offset in limit). Poročilu agenta ne zaupaj brez tega.
-4. Uspelo: `nacrt.py konec ID` in commit na trenutni branch (`ID naslov`); ne pushaj. Ni uspelo: `nacrt.py neuspeh ID` (izpiše naslednjega izvajalca) in nazaj na 1.
-5. Če je izpis pri 1. koraku javil `Zadnje opravilo faze: da` in je opravilo končano, se ustavi: v 3 vrsticah povej, kaj je narejeno in kaj sledi, in počakaj na uporabnika. Če je uporabnik rekel »izvedi vse«, nadaljuj.
+4. Uspelo: `nacrt.py konec ID` in commit na trenutni branch (`ID naslov`); pushanje je dovoljeno. Ni uspelo: `nacrt.py neuspeh ID` (izpiše naslednjega izvajalca) in nazaj na 1.
+5. Če je izpis pri 1. koraku javil `Zadnje opravilo faze: da` in je opravilo končano, najprej zaženi celoten test projekta (pytest ali ukaz iz README/CLAUDE.md; če testov ni, to povej) in preberi zadnjih ~15 vrstic. Če testi padejo, faze ne zaključi: popravi z novim opravilom ali sporoči uporabniku. Nato se ustavi: v 3 vrsticah povej, kaj je narejeno in kaj sledi, in počakaj na uporabnika; v poročilu navedi rezultat celotnega testa. Če je uporabnik rekel »izvedi vse«, nadaljuj.
 
 Ne spreminjaj `NACRT.md` ročno med izvajanjem; stanje vodi `nacrt.py`.

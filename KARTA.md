@@ -1,5 +1,5 @@
 # KARTA – zemljevid kode
-<!-- varcno-karta hash=fabf271fa96791ed -->
+<!-- varcno-karta hash=7e505100d1bb7e73 -->
 Ustvarjeno s python .claude/varcno/karta.py; Lnn = vrstica (Read offset).
 
 ## gen.py
@@ -61,7 +61,7 @@ testov: 10
 
 ## tests/test_nacrt.py
 uvozi: install
-testov: 18
+testov: 19
 
 ## tests/test_porocilo.py
 uvozi: install
