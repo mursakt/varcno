@@ -13,19 +13,20 @@ Ideja: **Opus samo načrtuje** (faze in opravila), **cenejši model vodi izvajan
 
 ## Kako uporabljaš (korak za korakom)
 1. V projekt namesti varcno (`python install.py namesti <pot>`; če je že nameščen, `posodobi`). Spremembe commitaj.
-2. **Začni novo sejo** (agenti in skilli se naložijo ob začetku seje) in izberi Opus:
+2. **Začni novo sejo na Opusu** (agenti in skilli se naložijo ob začetku seje). V PowerShellu na Windows `claude.cmd`:
+   ```bash
+   claude --model opus
    ```
-   /model opus
-   ```
-3. Napiši `/nacrt` in opiši projekt. Opus ustvari `NACRT.md`. Preglej ga; težavnost lahko popraviš z urejevalnikom (polje `tezavnost`).
-4. Preklopi na cenejši model in zaženi izvajanje:
-   ```
-   /model sonnet
+3. Napiši `/nacrt` in opiši projekt. Opus ustvari `NACRT.md`. Preglej ga; težavnost lahko popraviš z urejevalnikom (polje `tezavnost`). Nato zapri sejo z `/exit`.
+4. **Začni novo sejo na cenejšem modelu** in zaženi izvajanje:
+   ```bash
+   claude --model sonnet
    ```
    ```
    /izvedi
    ```
    Po vsaki fazi se ustavi in počaka. Za vse naenkrat napiši `/izvedi vse`.
+   Zakaj nova seja in ne `/model` sredi seje: pri preizkusu je vodilna seja po `/model sonnet` še vedno vsa tekla na Opusu in plačala dolg kontekst po njegovi ceni. Nova seja je zanesljiva in začne brez zgodovine načrtovanja.
 5. Kadar koli vidiš stanje z ukazom v terminalu:
    ```bash
    python .claude/varcno/nacrt.py stanje
@@ -60,7 +61,7 @@ Pokaže, koliko odgovorov, tokenov in USD je šlo na Haiku, Sonnet in Opus.
 ## Pošteno o prihranku
 - Haiku je ~40-krat cenejši od Opusa, Sonnet samo ~2-krat. Največ prihrani lahko delo na Haiku; delegiranje na Sonnet prinese manj.
 - Vsak agent začne brez konteksta. Pri zelo majhnih opravilih je ceneje, da jih opravi vodilna seja sama (`obseg: majhen`).
-- Največji strošek je običajno dolg kontekst vodilne seje; zato vodi izvajanje cenejši model, ne Opus.
+- Največji strošek je običajno dolg kontekst vodilne seje; zato vodi izvajanje cenejši model, ne Opus. Pri prvem preizkusu doma je vodilna seja vsa tekla na Opusu (~2 USD, večinoma branje predpomnilnika), izvajalci na Haiku in Sonnet pa skoraj nič: prihranek je odvisen od modela vodilne seje.
 - Opusa, ki rešuje težka opravila, ne zamenjaš; kakovost ima prednost pred ceno.
 
 ## Preizkus (predlog)
