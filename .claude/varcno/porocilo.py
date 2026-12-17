@@ -5,6 +5,7 @@ Usage:
     python .claude/varcno/porocilo.py --vse              # sessions of all projects
     python .claude/varcno/porocilo.py --pred 2026-12-20  # average per session before vs. from that date
     python .claude/varcno/porocilo.py --zadnjih 50       # how many sessions to list (default 20)
+    python .claude/varcno/porocilo.py --po-modelih       # tokens and cost per model (Haiku/Sonnet/Opus split)
     python .claude/varcno/porocilo.py --actions FILE     # claude-code-action execution_file (JSON)
 """
 import json
@@ -84,19 +85,23 @@ def read_session(main_file, prices):
             # One API response is logged once per content block; keep the last (final) copy.
             key = msg.get("id") or entry.get("requestId") or (path.name, entry.get("uuid"))
             messages[key] = (model, usage_tokens(msg["usage"]))
-    totals, total_cost, models, unknown = dict.fromkeys(FIELDS, 0), 0.0, set(), set()
+    totals, total_cost, models, unknown, by_model = dict.fromkeys(FIELDS, 0), 0.0, set(), set(), {}
     for model, tokens in messages.values():
         models.add(model)
+        entry = by_model.setdefault(model, {"odgovorov": 0, "tokeni": dict.fromkeys(FIELDS, 0), "strosek": 0.0})
+        entry["odgovorov"] += 1
         for f in FIELDS:
             totals[f] += tokens[f]
+            entry["tokeni"][f] += tokens[f]
         price = price_for(model, prices)
         if price:
             total_cost += cost(tokens, price)
+            entry["strosek"] += cost(tokens, price)
         else:
             unknown.add(model)
     return {"id": main_file.stem, "projekt": main_file.parent.name, "zacetek": start or "",
             "modeli": sorted(models), "tokeni": totals, "strosek": total_cost, "neznani": sorted(unknown),
-            "odgovorov": len(messages)}
+            "odgovorov": len(messages), "po_modelih": by_model}
 
 
 def find_sessions(root, all_projects):
@@ -115,6 +120,27 @@ def table(sessions):
         lines.append(f"{s['zacetek'][:16].replace('T', ' '):16} {s['id'][:8]:8} {s['odgovorov']:>5} "
                      + " ".join(f"{fmt(s['tokeni'][f]):>11}" for f in FIELDS)
                      + f" {s['strosek']:>8.3f}  {', '.join(m.replace('claude-', '') for m in s['modeli'])}")
+    return lines
+
+
+def by_model_table(sessions):
+    """Totals per model over the given sessions: where the tokens and the cost actually went."""
+    total = {}
+    for s in sessions:
+        for model, e in s["po_modelih"].items():
+            agg = total.setdefault(model, {"odgovorov": 0, "tokeni": dict.fromkeys(FIELDS, 0), "strosek": 0.0})
+            agg["odgovorov"] += e["odgovorov"]
+            agg["strosek"] += e["strosek"]
+            for f in FIELDS:
+                agg["tokeni"][f] += e["tokeni"][f]
+    if not total:
+        return []
+    head = f"{'model':22} {'odg.':>5} " + " ".join(f"{LABELS[f]:>11}" for f in FIELDS) + f" {'USD':>8} {'delež':>6}"
+    lines, all_cost = [head, "-" * len(head)], sum(e["strosek"] for e in total.values())
+    for model, e in sorted(total.items(), key=lambda kv: -kv[1]["strosek"]):
+        share = f"{100 * e['strosek'] / all_cost:.0f} %" if all_cost else "-"
+        lines.append(f"{model.replace('claude-', ''):22} {e['odgovorov']:>5} "
+                     + " ".join(f"{fmt(e['tokeni'][f]):>11}" for f in FIELDS) + f" {e['strosek']:>8.3f} {share:>6}")
     return lines
 
 
@@ -191,6 +217,8 @@ def main(argv):
         unknown = sorted({m for s in sessions for m in s["neznani"]})
         if unknown:
             lines.append(f"POZOR: ni cene za {', '.join(unknown)} – dodaj jih v pricing.json (strošek je prenizek).")
+        if "--po-modelih" in argv:
+            lines += ["", "Po modelih (vse prikazane seje):"] + by_model_table(sessions[-int(arg("--zadnjih", 20)):])
         if cutoff:
             lines += [""] + compare(sessions, cutoff)
         code = 0

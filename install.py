@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 MANIFEST = ".claude/varcno/namestitev.json"
 SETTINGS = ".claude/settings.json"
 OUR_MARK = "/.claude/varcno/"  # every varcno hook command contains this

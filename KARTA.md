@@ -1,5 +1,5 @@
 # KARTA – zemljevid kode
-<!-- varcno-karta hash=fdae558241b4a3aa -->
+<!-- varcno-karta hash=9b9cb3a208ef6fd1 -->
 Ustvarjeno s python .claude/varcno/karta.py; Lnn = vrstica (Read offset).
 
 ## gen.py
@@ -25,25 +25,25 @@ Install, update or remove varcno in a project, or for the user in ~/.claude.
 - L37 sha(text)
 - L41 read(path)
 - L45 payload()
-- L53 our_hooks(user_level)
-- L61 strip_hooks(settings)
-- L83 merge_hooks(settings, hooks)
-- L91 with_block(text, block)
-- L99 without_block(text)
-- L103 load_settings(path)
-- L116 dump_settings(data)
-- L120 load_karta()
-- L127 class Target
-  - L128 __init__(self, path=None, user_level=False)
-  - L138 path(self, rel)
-- L142 plan_install(target, update)
-- L191 plan_remove(target)
-- L224 describe(target, changes)
-- L239 write_atomic(path, content)
-- L246 apply(target, changes, manifest=None, dirs=())
-- L262 confirm(auto_yes)
-- L274 run(command, path=None, user_level=False, auto_yes=False)
-- L303 main(argv)
+- L54 our_hooks(user_level)
+- L62 strip_hooks(settings)
+- L84 merge_hooks(settings, hooks)
+- L92 with_block(text, block)
+- L100 without_block(text)
+- L104 load_settings(path)
+- L117 dump_settings(data)
+- L121 load_karta()
+- L128 class Target
+  - L129 __init__(self, path=None, user_level=False)
+  - L139 path(self, rel)
+- L143 plan_install(target, update)
+- L192 plan_remove(target)
+- L225 describe(target, changes)
+- L240 write_atomic(path, content)
+- L247 apply(target, changes, manifest=None, dirs=())
+- L263 confirm(auto_yes)
+- L275 run(command, path=None, user_level=False, auto_yes=False)
+- L304 main(argv)
 
 ## tests/test_gen.py
 uvozi: gen
@@ -54,11 +54,15 @@ uvozi: install
 testov: 14
 
 ## tests/test_iskalec.py
-testov: 7
+testov: 9
 
 ## tests/test_karta.py
 testov: 10
 
+## tests/test_nacrt.py
+uvozi: install
+testov: 17
+
 ## tests/test_porocilo.py
 uvozi: install
-testov: 9
+testov: 10

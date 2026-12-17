@@ -85,3 +85,29 @@ def test_default_uses_newest_session_only(project):
     os.utime(folder / "old.jsonl", (1, 1))
     assert pi.report(root)[0] == 0
     assert pi.report(root, all_sessions=True)[0] == 1
+
+
+def test_executor_agents_checked_against_their_own_model(project):
+    root, folder = project
+    agents = root / ".claude" / "agents"
+    agents.mkdir(parents=True)
+    for name, model in (("iskalec", "haiku"), ("izvajalec-sonnet", "sonnet"), ("izvajalec-opus", "opus")):
+        (agents / f"{name}.md").write_text(f"---\nname: {name}\nmodel: {model}\n---\nx\n", encoding="utf-8")
+    _write(folder / "s.jsonl", [_result("iskalec", "a1", "claude-haiku-5-5"),
+                                _result("izvajalec-sonnet", "a2", "claude-sonnet-5-5"),
+                                _result("izvajalec-opus", "a3", "claude-sonnet-5-5")])  # opus ignored by Claude Code
+    assert pi.agent_names(root) == ["iskalec", "izvajalec-opus", "izvajalec-sonnet"]
+    code, lines = pi.report_all(root)
+    assert code == 1
+    assert "V REDU: izvajalec-sonnet (a2) je tekel na claude-sonnet-5-5." in lines
+    assert any(l.startswith("POZOR: izvajalec-opus (a3)") and "ne na opus" in l for l in lines)
+    assert pi.report(root, agent="izvajalec-sonnet")[0] == 0
+
+
+def test_report_all_lists_agents_that_did_not_run(project):
+    root, folder = project
+    _write(folder / "s.jsonl", [_result("iskalec", "a1", "claude-haiku-5-5")])
+    code, lines = pi.report_all(root)
+    assert code == 0 and lines == ["V REDU: iskalec (a1) je tekel na claude-haiku-5-5."]
+    _write(folder / "s.jsonl", [{"type": "user"}])
+    assert pi.report_all(root)[0] == 2
