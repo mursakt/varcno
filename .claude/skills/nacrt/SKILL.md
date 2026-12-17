@@ -38,4 +38,4 @@ Načrtuje Opus (`/model opus`). Če seja teče na drugem modelu, to v eni vrstic
    - `kriticno: da` pri vsem, kar posega v varnost, preverjanje vnosa, izgubo podatkov ali denar. Tako opravilo ne sme na Haiku.
    - `obseg: majhen` (ena datoteka, nekaj vrstic): opravi ga vodilna seja sama, brez agenta.
 6. Zaženi `python .claude/varcno/nacrt.py preveri` in popravljaj, dokler ne javi, da je načrt veljaven.
-7. Zaženi `python .claude/varcno/nacrt.py stanje` in uporabniku povej v treh vrsticah, koliko opravil gre na kateri model. Ne izvajaj načrta; za izvajanje naj izbere `/model sonnet` in pokliče `/izvedi`.
+7. Zaženi `python .claude/varcno/nacrt.py stanje` in uporabniku povej v treh vrsticah, koliko opravil gre na kateri model. Ne izvajaj načrta. Za izvajanje naj uporabnik zapre to sejo (`/exit`) in začne **novo** z `claude --model sonnet` (v PowerShellu `claude.cmd --model sonnet`), nato pokliče `/izvedi`. Nova seja začne brez zgodovine načrtovanja, zato je izvajanje cenejše; načrt je v `NACRT.md`.

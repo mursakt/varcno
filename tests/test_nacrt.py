@@ -237,3 +237,11 @@ def test_example_plan_in_skill_is_parseable():
         "ukaz (npr. pytest tests/test_a.py) ali opazljivo dejstvo", "pytest")
     block = "\n".join(l.split("  ")[0] for l in block.splitlines() if not l.startswith(("- kriticno", "- obseg", "- model")))
     assert nacrt.validate(nacrt.parse(block)) == [], block
+
+
+def test_execution_starts_in_a_new_sonnet_session_not_a_mid_session_switch():
+    nacrt_text = (ROOT / ".claude" / "skills" / "nacrt" / "SKILL.md").read_text(encoding="utf-8")
+    izvedi_text = (ROOT / ".claude" / "skills" / "izvedi" / "SKILL.md").read_text(encoding="utf-8")
+    assert "claude --model sonnet" in nacrt_text and "claude --model sonnet" in izvedi_text
+    assert "/model sonnet" not in nacrt_text + izvedi_text
+    assert "claude --model sonnet" in (ROOT / "DELEGIRANJE.md").read_text(encoding="utf-8")

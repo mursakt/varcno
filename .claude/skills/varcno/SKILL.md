@@ -26,7 +26,7 @@ description: Pravila za varčno rabo tokenov pri delu s kodo – najmanj kode, c
 - Projekt z več fazami: najprej /nacrt (NACRT.md s težavnostjo in modelom pri vsakem opravilu), nato /izvedi; lahka opravila gredo na Haiku, srednja na Sonnet, težka na Opus.
 - Opravil, ki posegajo v varnost, preverjanje vnosa ali podatke (kriticno: da), ne dajaj na Haiku.
 - Zelo majhna opravila (ena datoteka, nekaj vrstic) opravi sam: zagon agenta stane več, kot prihrani.
-- Izvajanje vodi cenejši model (/model sonnet); Opus naj načrtuje in rešuje težka opravila.
+- Izvajanje vodi cenejši model v novi seji (claude --model sonnet); Opus naj načrtuje in rešuje težka opravila.
 
 ## Odgovori
 - Brez povzetkov narejenega in brez ponavljanja že povedanega ali kode, ki jo uporabnik že ima.
