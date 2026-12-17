@@ -117,3 +117,19 @@ def test_pricing_file_is_installed_payload():
     import install
     assert ".claude/varcno/pricing.json" in install.payload()
     assert ".claude/varcno/porocilo.py" in install.payload()
+
+
+def test_by_model_split_and_flag(project, capsys):
+    root, folder = project
+    _write(folder / "s.jsonl", [
+        _assistant("a", "claude-opus-5-5", "2026-12-01T10:00:00Z", {"input_tokens": 1_000_000, "output_tokens": 0}),
+        _assistant("b", "claude-haiku-5-5", "2026-12-01T10:00:01Z", {"input_tokens": 1_000_000, "output_tokens": 0}),
+    ])
+    session = por.read_session(folder / "s.jsonl", PRICES)
+    assert session["po_modelih"]["claude-opus-5-5"]["strosek"] == pytest.approx(4.0)
+    assert session["po_modelih"]["claude-haiku-5-5"]["odgovorov"] == 1
+    lines = por.by_model_table([session])
+    assert lines[2].startswith("opus-5-5") and lines[2].endswith("98 %")
+    assert lines[3].startswith("haiku-5-5") and lines[3].endswith("2 %")
+    assert por.main(["--po-modelih"]) == 0
+    assert "Po modelih" in capsys.readouterr().out

@@ -14,6 +14,9 @@ Orodje za manjšo porabo tokenov pri delu s Claudom (Claude Code in claude.ai).
 ## Navaden klepet (claude.ai)
 `dist/claude-ai/varcno.zip` (skill) in `dist/claude-ai/nastavitve.txt` (osebne nastavitve) nastaneta iz istih pravil. Navodila: [dist/claude-ai/NAVODILA.md](dist/claude-ai/NAVODILA.md).
 
+## Delegiranje cenejšim modelom
+`/nacrt` (Opus načrtuje v `NACRT.md`) in `/izvedi` (opravila po težavnosti na Haiku, Sonnet ali Opus). Navodila in omejitve: [DELEGIRANJE.md](DELEGIRANJE.md).
+
 ## Merjenje porabe
 `python .claude/varcno/porocilo.py [--pred DATUM]` – tokeni in strošek po sejah iz lokalnih zapisov. Omejitve, GitHub Actions in načrt testa na Iveku: [MERJENJE.md](MERJENJE.md).
 

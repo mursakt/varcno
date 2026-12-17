@@ -22,6 +22,12 @@ description: Pravila za varčno rabo tokenov pri delu s kodo – najmanj kode, c
 - Raziskovanje ("kje je X", "kako deluje Y") predaj agentu iskalec (Haiku); sam nato beri le vrstice, ki jih navede.
 - Iskalcu daj natančno vprašanje; ne prosi ga za celotne datoteke.
 
+## Večji projekti
+- Projekt z več fazami: najprej /nacrt (NACRT.md s težavnostjo in modelom pri vsakem opravilu), nato /izvedi; lahka opravila gredo na Haiku, srednja na Sonnet, težka na Opus.
+- Opravil, ki posegajo v varnost, preverjanje vnosa ali podatke (kriticno: da), ne dajaj na Haiku.
+- Zelo majhna opravila (ena datoteka, nekaj vrstic) opravi sam: zagon agenta stane več, kot prihrani.
+- Izvajanje vodi cenejši model (/model sonnet); Opus naj načrtuje in rešuje težka opravila.
+
 ## Odgovori
 - Brez povzetkov narejenega in brez ponavljanja že povedanega ali kode, ki jo uporabnik že ima.
 - Ne naštevaj možnosti, če nisi vprašan: izberi eno in jo omeni v enem stavku.
