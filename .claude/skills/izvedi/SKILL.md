@@ -1,0 +1,19 @@
+---
+name: izvedi
+description: Izvedi opravila iz NACRT.md po težavnosti (lahka na Haiku, srednja na Sonnet, težka na Opus). Uporabi, ko uporabnik pokliče /izvedi ali reče naj se načrt izvede.
+---
+# Izvajanje načrta
+
+Priporočeno: vodilna seja teče na cenejšem modelu (`/model sonnet`); težka opravila prevzame agent `izvajalec-opus`.
+
+Ponavljaj:
+1. Zaženi `python .claude/varcno/nacrt.py naslednje`.
+   - `Vsa opravila so končana` ali `ZATAKNJENO`: ustavi se in uporabniku v 3 vrsticah povej stanje oziroma kaj je treba odločiti.
+2. Izpis navaja izvajalca.
+   - `sam`: opravilo opravi sam po izpisanem besedilu.
+   - Sicer zaženi `nacrt.py zacni ID` in pokliči orodje Agent: `subagent_type` je izvajalec, `prompt` je blok med črtama dobesedno. Pri poskusu 2 ali več dodaj eno vrstico z napako prejšnjega poskusa. Ne dodajaj vsebine datotek.
+3. Preveri sam: če je `Preveritev` ukaz, ga zaženi in preberi samo zadnjih ~15 vrstic izpisa; sicer preberi ciljne vrstice (Read z offset in limit). Poročilu agenta ne zaupaj brez tega.
+4. Uspelo: `nacrt.py konec ID` in commit na trenutni branch (`ID naslov`); ne pushaj. Ni uspelo: `nacrt.py neuspeh ID` (izpiše naslednjega izvajalca) in nazaj na 1.
+5. Če je izpis pri 1. koraku javil `Zadnje opravilo faze: da` in je opravilo končano, se ustavi: v 3 vrsticah povej, kaj je narejeno in kaj sledi, in počakaj na uporabnika. Če je uporabnik rekel »izvedi vse«, nadaljuj.
+
+Ne spreminjaj `NACRT.md` ročno med izvajanjem; stanje vodi `nacrt.py`.

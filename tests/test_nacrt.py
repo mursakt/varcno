@@ -190,3 +190,50 @@ def test_cli(tmp_path):
     assert "- stanje: koncano" in (tmp_path / "NACRT.md").read_text(encoding="utf-8")
     bad = subprocess.run([sys.executable, str(SCRIPT), "konec"], capture_output=True, text=True, encoding="utf-8")
     assert bad.returncode == 2 and "Uporaba" in bad.stdout
+
+
+def _agent(name):
+    text = (ROOT / ".claude" / "agents" / f"{name}.md").read_text(encoding="utf-8")
+    _, head, body = text.split("---\n", 2)
+    return dict(l.split(": ", 1) for l in head.strip().splitlines()), body
+
+
+@pytest.mark.parametrize("model", nacrt.LADDER)
+def test_executor_agents_match_ladder_and_share_one_body(model):
+    head, body = _agent(f"izvajalec-{model}")
+    assert head["name"] == f"izvajalec-{model}" and head["model"] == model
+    assert {t.strip() for t in head["tools"].split(",")} == {"Read", "Grep", "Glob", "Edit", "Write", "Bash"}
+    assert body == _agent("izvajalec-haiku")[1]  # one set of instructions, no drift
+    assert "ONE task" in body and "Never weaken validation" in body
+
+
+def test_every_routable_executor_exists_and_skills_are_installed():
+    import install
+    for model in nacrt.LADDER:
+        assert (ROOT / ".claude" / "agents" / f"izvajalec-{model}.md").exists()
+    payload = install.payload()
+    for rel in (".claude/skills/nacrt/SKILL.md", ".claude/skills/izvedi/SKILL.md", ".claude/varcno/nacrt.py",
+                ".claude/agents/izvajalec-haiku.md", ".claude/agents/izvajalec-sonnet.md",
+                ".claude/agents/izvajalec-opus.md", ".claude/agents/iskalec.md"):
+        assert rel in payload, rel
+
+
+def test_skills_use_the_real_cli_commands():
+    for name in ("nacrt", "izvedi"):
+        text = (ROOT / ".claude" / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+        assert text.startswith(f"---\nname: {name}\n")
+    nacrt_text = (ROOT / ".claude" / "skills" / "nacrt" / "SKILL.md").read_text(encoding="utf-8")
+    assert "nacrt.py preveri" in nacrt_text and "- tezavnost: lahka | srednja | tezka" in nacrt_text
+    izvedi_text = (ROOT / ".claude" / "skills" / "izvedi" / "SKILL.md").read_text(encoding="utf-8")
+    for command in ("naslednje", "zacni ID", "konec ID", "neuspeh ID"):
+        assert command in izvedi_text
+
+
+def test_example_plan_in_skill_is_parseable():
+    text = (ROOT / ".claude" / "skills" / "nacrt" / "SKILL.md").read_text(encoding="utf-8")
+    block = text.split("```\n")[1]
+    block = block.replace("lahka | srednja | tezka", "lahka").replace("pot/a.py, pot/b.py", "a.py")
+    block = block.replace("kaj mora biti res po opravilu (ena vrstica)", "cilj").replace(
+        "ukaz (npr. pytest tests/test_a.py) ali opazljivo dejstvo", "pytest")
+    block = "\n".join(l.split("  ")[0] for l in block.splitlines() if not l.startswith(("- kriticno", "- obseg", "- model")))
+    assert nacrt.validate(nacrt.parse(block)) == [], block

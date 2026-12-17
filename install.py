@@ -44,7 +44,8 @@ def read(path):
 
 def payload():
     """Map relative path -> content of every file copied into a target."""
-    rels = [".claude/skills/varcno/SKILL.md", ".claude/agents/iskalec.md"]
+    rels = sorted(p.relative_to(SRC).as_posix() for p in (SRC / ".claude" / "skills").glob("*/SKILL.md"))
+    rels += sorted(p.relative_to(SRC).as_posix() for p in (SRC / ".claude" / "agents").glob("*.md"))
     rels += sorted(p.relative_to(SRC).as_posix() for p in (SRC / ".claude" / "varcno").iterdir()
                    if p.is_file() and p.suffix in (".py", ".txt", ".json") and p.name != "namestitev.json")
     return {rel: (SRC / rel).read_text(encoding="utf-8") for rel in rels}
