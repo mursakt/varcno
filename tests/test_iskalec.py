@@ -111,3 +111,45 @@ def test_report_all_lists_agents_that_did_not_run(project):
     assert code == 0 and lines == ["V REDU: iskalec (a1) je tekel na claude-haiku-5-5."]
     _write(folder / "s.jsonl", [{"type": "user"}])
     assert pi.report_all(root)[0] == 2
+
+
+def _background_launch(tool_use_id, agent_id, model):
+    """A background Agent call: the tool_use names the type, the result has no agentType."""
+    return [
+        {"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": tool_use_id, "name": "Agent",
+             "input": {"subagent_type": "izvajalec-haiku", "run_in_background": True}}]}},
+        {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": tool_use_id}]},
+         "toolUseResult": {"isAsync": True, "status": "async_launched", "agentId": agent_id, "resolvedModel": model}},
+    ]
+
+
+def test_background_runs_are_found_via_the_agent_tool_call(project):
+    root, folder = project
+    _write(folder / "s.jsonl", _background_launch("t1", "b1", "claude-haiku-5-5")
+           + _background_launch("t2", "b2", "claude-haiku-5-5"))
+    assert pi.find_runs(folder / "s.jsonl", "izvajalec-haiku") == [("b1", "claude-haiku-5-5"), ("b2", "claude-haiku-5-5")]
+    assert pi.find_runs(folder / "s.jsonl", "iskalec") == []
+
+
+def test_meta_file_is_a_source_and_does_not_double_count(project):
+    root, folder = project
+    _write(folder / "s.jsonl", _background_launch("t1", "b1", "claude-haiku-5-5"))
+    sub = folder / "s" / "subagents"
+    sub.mkdir(parents=True)
+    (sub / "agent-b1.meta.json").write_text(json.dumps({"agentType": "izvajalec-haiku", "model": "claude-haiku-5-5"}))
+    (sub / "agent-b2.meta.json").write_text(json.dumps({"agentType": "izvajalec-haiku", "model": "claude-sonnet-5-5"}))
+    (sub / "agent-b3.meta.json").write_text("{ broken")
+    (sub / "agent-b4.meta.json").write_text(json.dumps({"agentType": "iskalec", "model": "claude-haiku-5-5"}))
+    # b1 appears in both sources but counts once; b2 only has a meta file, its model comes from there
+    assert pi.find_runs(folder / "s.jsonl", "izvajalec-haiku") == [("b1", "claude-haiku-5-5"), ("b2", "claude-sonnet-5-5")]
+
+
+def test_background_run_on_wrong_model_is_flagged(project):
+    root, folder = project
+    agents = root / ".claude" / "agents"
+    agents.mkdir(parents=True)
+    (agents / "izvajalec-haiku.md").write_text("---\nname: izvajalec-haiku\nmodel: haiku\n---\nx\n", encoding="utf-8")
+    _write(folder / "s.jsonl", _background_launch("t1", "b1", "claude-sonnet-5-5"))
+    code, lines = pi.report(root, agent="izvajalec-haiku")
+    assert code == 1 and lines[0].startswith("POZOR: izvajalec-haiku (b1)")
