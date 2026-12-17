@@ -251,3 +251,10 @@ def test_izvedi_runs_full_tests_at_phase_end_and_allows_push():
     text = (ROOT / ".claude" / "skills" / "izvedi" / "SKILL.md").read_text(encoding="utf-8")
     assert "celoten test projekta" in text
     assert "ne pushaj" not in text.lower()
+
+
+def test_rules_delegate_single_tasks_without_a_plan():
+    rules = (ROOT / "src" / "pravila.md").read_text(encoding="utf-8")
+    section = rules.split("## Posamezna opravila brez načrta", 1)[1].split("\n## ", 1)[0]
+    assert "izvajalec-haiku" in section and "izvajalec-opus" in section
+    assert "- ! " in section  # core rule, lands in the short CLAUDE.md section
