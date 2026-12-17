@@ -28,6 +28,11 @@ description: Pravila za varčno rabo tokenov pri delu s kodo – najmanj kode, c
 - Zelo majhna opravila (ena datoteka, nekaj vrstic) opravi sam: zagon agenta stane več, kot prihrani.
 - Izvajanje vodi cenejši model v novi seji (izbirnik modela ali claude --model sonnet); Opus naj načrtuje in rešuje težka opravila.
 
+## Posamezna opravila brez načrta
+- Opravilo brez /nacrt: mehansko delo predaj agentu izvajalec-haiku, težko (arhitektura, več modulov, nejasno) agentu izvajalec-opus; srednje opravi sam (na Opusu: izvajalec-sonnet).
+- Agentu daj cilj, datoteke in preveritev v treh vrsticah; rezultat preveri sam.
+- Kritičnih opravil (varnost, vnos, podatki, denar) ne daj na Haiku; zelo majhnih (ena datoteka, nekaj vrstic) ne delegiraj.
+
 ## Odgovori
 - Brez povzetkov narejenega in brez ponavljanja že povedanega ali kode, ki jo uporabnik že ima.
 - Ne naštevaj možnosti, če nisi vprašan: izberi eno in jo omeni v enem stavku.
