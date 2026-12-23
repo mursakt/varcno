@@ -1,0 +1,45 @@
+name: Ivek združi
+
+# Merges the pull request of a build task after "/zdruzi #PR commit" in the task: Tim clicked "Združi" in Telegram, or he
+# allowed Ivek to merge this task himself. .github/zdruzi.py checks again that the PR belongs to the task, is reviewed and
+# green. This file and the script always run as they are on main. The same script is in all of Tim's repos.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  zdruzi:
+    if: >-
+      github.actor == 'mursakt' &&
+      github.event.comment.user.login == 'mursakt' &&
+      github.event.issue.user.login == 'mursakt' &&
+      github.event.issue.pull_request == null &&
+      contains(github.event.issue.labels.*.name, 'ivek-naloga') &&
+      startsWith(github.event.comment.body, '/zdruzi ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:  # one after another, so each sees the main of the one before
+      group: ivek-zdruzi
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      checks: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 .github/zdruzi.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          COMMENT: ${{ github.event.comment.body }}
+          REQUIRED: pytest pregled
+          AFTER: tests.yml  # started after the merge; what this token pushes starts nothing by itself
